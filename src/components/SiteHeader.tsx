@@ -8,6 +8,7 @@ import { createSupabaseBrowserClient } from '@/lib/supabase-browser';
 export default function SiteHeader() {
   const [user, setUser] = useState<User | null>(null);
   const [displayName, setDisplayName] = useState('');
+  const [role, setRole] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -18,20 +19,29 @@ export default function SiteHeader() {
     void client.auth.getSession().then(({ data }) => {
       const nextUser = data.session?.user ?? null;
       setUser(nextUser);
-      setDisplayName(nextUser ? String(nextUser.user_metadata?.artist_name || nextUser.user_metadata?.full_name || nextUser.email?.split('@')[0] || 'Mon compte') : '');
+      if (nextUser) {
+        const { data: account } = await client.from('user_profiles').select('role').eq('id', nextUser.id).maybeSingle();
+        setRole(account?.role || 'model');
+        setDisplayName(account?.role === 'admin' ? 'Administration' : String(nextUser.user_metadata?.artist_name || nextUser.user_metadata?.full_name || nextUser.email?.split('@')[0] || 'Mon compte'));
+      } else { setRole(null); setDisplayName(''); }
       setReady(true);
     });
     const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
       const nextUser = session?.user ?? null;
       setUser(nextUser);
-      setDisplayName(nextUser ? String(nextUser.user_metadata?.artist_name || nextUser.user_metadata?.full_name || nextUser.email?.split('@')[0] || 'Mon compte') : '');
-      setReady(true);
+      if (!nextUser) { setRole(null); setDisplayName(''); setAvatarUrl(''); setReady(true); return; }
+      setReady(false);
+      void client.from('user_profiles').select('role').eq('id', nextUser.id).maybeSingle().then(({ data: account }) => {
+        setRole(account?.role || 'model');
+        setDisplayName(account?.role === 'admin' ? 'Administration' : String(nextUser.user_metadata?.artist_name || nextUser.user_metadata?.full_name || nextUser.email?.split('@')[0] || 'Mon compte'));
+        setReady(true);
+      });
     });
     return () => listener.subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || role === 'admin') { if (role === 'admin') setAvatarUrl(''); return; }
     let active = true;
     const client = createSupabaseBrowserClient();
     if (!client) return;
@@ -46,7 +56,7 @@ export default function SiteHeader() {
       if (active) setAvatarUrl(signed?.signedUrl || '');
     })();
     return () => { active = false; };
-  }, [user?.id]);
+  }, [user?.id, role]);
 
   async function signOut() {
     const client = createSupabaseBrowserClient();
@@ -72,9 +82,7 @@ export default function SiteHeader() {
               <span className="site-account-name">{displayName}</span>
               {menuOpen && <div className="site-account-menu">
                 <strong>{displayName}</strong>
-                <Link href="/espace" onClick={() => setMenuOpen(false)}>Tableau de bord</Link>
-                <Link href="/espace?tab=profile" onClick={() => setMenuOpen(false)}>Mon profil</Link>
-                <Link href="/espace?tab=castings" onClick={() => setMenuOpen(false)}>Mes candidatures</Link>
+                {role === 'admin' ? <Link href="/admin" onClick={() => setMenuOpen(false)}>Tableau de bord administrateur</Link> : <><Link href="/espace" onClick={() => setMenuOpen(false)}>Tableau de bord</Link><Link href="/espace?tab=profile" onClick={() => setMenuOpen(false)}>Mon profil</Link><Link href="/espace?tab=castings" onClick={() => setMenuOpen(false)}>Mes candidatures</Link></>}
                 <button type="button" onClick={() => void signOut()}>Déconnexion</button>
               </div>}
             </div>
