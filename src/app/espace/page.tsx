@@ -29,6 +29,8 @@ export default function EspacePage() {
   if(!client){setMessage('Service indisponible pour le moment.');setLoading(false);return;}
   const {data:{user}}=await client.auth.getUser();
   if(!user){window.location.assign('/connexion?next=%2Fespace');return;}
+  const { data: account } = await client.from('user_profiles').select('role').eq('id',user.id).maybeSingle();
+  if (account?.role === 'admin') { window.location.replace('/admin'); return; }
   setUid(user.id);
   const {data:initialData,error}=await client.from('model_profiles').select('*').eq('user_id',user.id).maybeSingle();
   let data=initialData;
