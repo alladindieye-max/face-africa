@@ -16,7 +16,7 @@ export default function SiteHeader() {
   useEffect(() => {
     const client = createSupabaseBrowserClient();
     if (!client) { setReady(true); return; }
-    void client.auth.getSession().then(({ data }) => {
+    void client.auth.getSession().then(async ({ data }) => {
       const nextUser = data.session?.user ?? null;
       setUser(nextUser);
       if (nextUser) {
