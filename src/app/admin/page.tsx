@@ -44,6 +44,10 @@ export default function AdminPage(){
   <div className="fa-nav-label">Academy</div><Link className="fa-nav-link" href="/admin/academy?tab=formations">Formation</Link><Link className="fa-nav-link" href="/admin/academy?tab=videos">Bibliothèque vidéo</Link><Link className="fa-nav-link" href="/admin/academy?tab=ateliers">Ateliers & master class</Link><Link className="fa-nav-link" href="/espace">Espace mannequin ↗</Link>
  </aside><main className="fa-main">
   <div className="fa-top"><div><h1 className="fa-title">Tableau de bord</h1><p className="fa-muted">Vue d’ensemble de l’activité réelle de FACEAFRICA</p></div><div className="fa-row"><input className="fa-search" aria-label="Rechercher" placeholder="Rechercher un profil…" onKeyDown={e=>{if(e.key==='Enter'){const q=(e.currentTarget.value||'').trim();if(q)window.location.assign('/admin/moderation?q='+encodeURIComponent(q));}}}/><span className="fa-role">Administrateur</span><button type="button" className="fa-button" onClick={async()=>{await client?.auth.signOut();window.location.assign('/connexion');}}>Déconnexion</button></div></div>
+  <section className="fa-welcome">
+   <div className="fa-welcome-copy"><span className="fa-welcome-kicker">FACEAFRICA · ESPACE DE DIRECTION</span><h2>Façonner les talents.<br/><em>Orchestrer les opportunités.</em></h2><p>Votre centre de pilotage pour accompagner les profils, superviser les contenus et faire grandir la communauté.</p><div className="fa-welcome-actions"><Link href="/admin/moderation">Ouvrir la modération <span>↗</span></Link><Link href="/admin/shootings">Suivre les shootings <span>↗</span></Link></div></div>
+   <div className="fa-welcome-signature"><span>FA</span><small>THE AFRICAN<br/>FASHION PLATFORM</small></div>
+  </section>
   {message&&<p className="fa-notice" role="status">{message}</p>}
   <section className="fa-kpis">
    <article className="fa-kpi"><div className="fa-muted">Profils mannequins</div><div className="fa-kpi-number">{counts.profiles}</div><Link href="/admin/moderation">Ouvrir la file →</Link></article>
