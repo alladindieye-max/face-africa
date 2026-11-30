@@ -26,24 +26,42 @@ create index if not exists conversations_last_message_idx on public.conversation
 alter table public.conversations enable row level security;
 alter table public.conversation_participants enable row level security;
 alter table public.messages enable row level security;
+create or replace function public.is_conversation_participant(p_conversation_id uuid,p_user_id uuid)
+returns boolean language sql stable security definer set search_path=public,auth
+as $ select exists(select 1 from public.conversation_participants p where p.conversation_id=p_conversation_id and p.user_id=p_user_id); $;
+revoke all on function public.is_conversation_participant(uuid,uuid) from public;
+grant execute on function public.is_conversation_participant(uuid,uuid) to authenticated;
 drop policy if exists "participants read conversations" on public.conversations;
 create policy "participants read conversations" on public.conversations for select to authenticated
-using (exists (select 1 from public.conversation_participants p where p.conversation_id=id and p.user_id=auth.uid()));
+using (public.is_conversation_participant(id,auth.uid()));
 drop policy if exists "participants read participant list" on public.conversation_participants;
 create policy "participants read participant list" on public.conversation_participants for select to authenticated
-using (exists (select 1 from public.conversation_participants p where p.conversation_id=conversation_id and p.user_id=auth.uid()));
+using (public.is_conversation_participant(conversation_id,auth.uid()));
 drop policy if exists "participants update own read marker" on public.conversation_participants;
 create policy "participants update own read marker" on public.conversation_participants for update to authenticated
 using (user_id=auth.uid()) with check (user_id=auth.uid());
 drop policy if exists "participants read messages" on public.messages;
 create policy "participants read messages" on public.messages for select to authenticated
-using (exists (select 1 from public.conversation_participants p where p.conversation_id=messages.conversation_id and p.user_id=auth.uid()));
+using (public.is_conversation_participant(messages.conversation_id,auth.uid()));
 drop policy if exists "active participants send messages" on public.messages;
 create policy "active participants send messages" on public.messages for insert to authenticated
 with check (sender_user_id=auth.uid() and exists (
   select 1 from public.conversations c join public.conversation_participants p on p.conversation_id=c.id
   where c.id=messages.conversation_id and c.status='active' and p.user_id=auth.uid()
 ));
+create or replace function public.get_conversation_contacts(p_conversation_ids uuid[])
+returns table(conversation_id uuid,user_id uuid,first_name text,last_name text,role text)
+language sql stable security definer set search_path=public,auth
+as $
+  select p.conversation_id,u.id,u.first_name,u.last_name,u.role::text
+  from public.conversation_participants p
+  join public.user_profiles u on u.id=p.user_id
+  where p.conversation_id=any(p_conversation_ids)
+    and p.user_id<>auth.uid()
+    and public.is_conversation_participant(p.conversation_id,auth.uid());
+$;
+revoke all on function public.get_conversation_contacts(uuid[]) from public;
+grant execute on function public.get_conversation_contacts(uuid[]) to authenticated;
 create or replace function public.create_contact_request(p_recipient_user_id uuid,p_message text)
 returns uuid language plpgsql security definer set search_path=public,auth
 as $$
