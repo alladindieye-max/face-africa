@@ -28,7 +28,7 @@ alter table public.conversation_participants enable row level security;
 alter table public.messages enable row level security;
 create or replace function public.is_conversation_participant(p_conversation_id uuid,p_user_id uuid)
 returns boolean language sql stable security definer set search_path=public,auth
-as $ select exists(select 1 from public.conversation_participants p where p.conversation_id=p_conversation_id and p.user_id=p_user_id); $;
+as $$ select exists(select 1 from public.conversation_participants p where p.conversation_id=p_conversation_id and p.user_id=p_user_id); $;
 revoke all on function public.is_conversation_participant(uuid,uuid) from public;
 grant execute on function public.is_conversation_participant(uuid,uuid) to authenticated;
 drop policy if exists "participants read conversations" on public.conversations;
@@ -52,14 +52,14 @@ with check (sender_user_id=auth.uid() and exists (
 create or replace function public.get_conversation_contacts(p_conversation_ids uuid[])
 returns table(conversation_id uuid,user_id uuid,first_name text,last_name text,role text)
 language sql stable security definer set search_path=public,auth
-as $
+as $$
   select p.conversation_id,u.id,u.first_name,u.last_name,u.role::text
   from public.conversation_participants p
   join public.user_profiles u on u.id=p.user_id
   where p.conversation_id=any(p_conversation_ids)
     and p.user_id<>auth.uid()
     and public.is_conversation_participant(p.conversation_id,auth.uid());
-$;
+$$;
 revoke all on function public.get_conversation_contacts(uuid[]) from public;
 grant execute on function public.get_conversation_contacts(uuid[]) to authenticated;
 create or replace function public.create_contact_request(p_recipient_user_id uuid,p_message text)
@@ -88,7 +88,7 @@ revoke all on function public.create_contact_request(uuid,text) from public;
 grant execute on function public.create_contact_request(uuid,text) to authenticated;
 create or replace function public.create_contact_request_for_model(p_model_profile_id uuid,p_message text)
 returns uuid language plpgsql security definer set search_path=public,auth
-as $
+as $$
 declare v_recipient uuid; v_conversation_id uuid;
 begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
