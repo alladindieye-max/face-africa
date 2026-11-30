@@ -6,6 +6,9 @@ import { createSupabaseBrowserClient } from '@/lib/supabase-browser';
 
 type Conversation = { id:string; status:'pending'|'active'|'declined'|'blocked'; created_by:string; last_message_at:string; other_id:string; other_name:string; other_role:string };
 type Message = { id:string; conversation_id:string; sender_user_id:string; body:string; created_at:string };
+type ParticipantConversation = { id:string; status:'pending'|'active'|'declined'|'blocked'; created_by:string; last_message_at:string };
+type ParticipantRow = { conversation_id:string; conversations:ParticipantConversation|ParticipantConversation[]|null };
+type ContactRow = { conversation_id:string; user_id:string; first_name:string|null; last_name:string|null; role:string|null };
 
 export default function MessagesPage(){
  const client=createSupabaseBrowserClient();
@@ -30,14 +33,16 @@ export default function MessagesPage(){
   setUid(user.id);
   const {data:links,error:linkError}=await client.from('conversation_participants').select('conversation_id,conversations(id,status,created_by,last_message_at)').eq('user_id',user.id);
   if(linkError){setError('La messagerie est en cours de configuration. Réessayez après son activation.');setLoading(false);return;}
-  const ids=(links||[]).map((row:any)=>row.conversation_id);
+  const participantRows=(links||[]) as ParticipantRow[];
+  const ids=participantRows.map(row=>row.conversation_id);
   if(!ids.length){setItems([]);setLoading(false);return;}
   const {data:contacts}=await client.rpc('get_conversation_contacts',{p_conversation_ids:ids});
-  const next=(links||[]).map((row:any)=>{
-   const other=(contacts||[]).find((p:any)=>p.conversation_id===row.conversation_id);
-   const c=Array.isArray(row.conversations)?row.conversations[0]:row.conversations;
-   return c?{...c,other_id:other?.user_id||'',other_name:[other?.first_name,other?.last_name].filter(Boolean).join(' ')||'Membre FACEAFRICA',other_role:other?.role||'professional'}:null;
-  }).filter(Boolean) as Conversation[];
+  const contactRows=(contacts||[]) as ContactRow[];
+  const next=participantRows.map(row=>{
+   const other=contactRows.find(person=>person.conversation_id===row.conversation_id);
+   const conversation=Array.isArray(row.conversations)?row.conversations[0]:row.conversations;
+   return conversation?{...conversation,other_id:other?.user_id||'',other_name:[other?.first_name,other?.last_name].filter((name):name is string=>Boolean(name)).join(' ')||'Membre FACEAFRICA',other_role:other?.role||'professional'}:null;
+  }).filter((item):item is Conversation=>item!==null);
   next.sort((a,b)=>new Date(b.last_message_at).getTime()-new Date(a.last_message_at).getTime());
   setItems(next);
   const requested=new URLSearchParams(window.location.search).get('conversation');
