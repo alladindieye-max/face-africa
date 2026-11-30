@@ -86,6 +86,31 @@ begin
 end; $$;
 revoke all on function public.create_contact_request(uuid,text) from public;
 grant execute on function public.create_contact_request(uuid,text) to authenticated;
+create or replace function public.create_contact_request_for_model(p_model_profile_id uuid,p_message text)
+returns uuid language plpgsql security definer set search_path=public,auth
+as $
+declare v_recipient uuid; v_conversation_id uuid;
+begin
+  if auth.uid() is null then raise exception 'Authentication required'; end if;
+  if length(trim(coalesce(p_message,''))) not between 1 and 4000 then raise exception 'Message must contain 1 to 4000 characters'; end if;
+  select user_id into v_recipient from public.model_profiles where id=p_model_profile_id and status='published';
+  if v_recipient is null then raise exception 'This model profile is not available for contact'; end if;
+  if v_recipient=auth.uid() then raise exception 'You cannot contact your own profile'; end if;
+  if exists (
+    select 1 from public.conversation_participants a
+    join public.conversation_participants b on b.conversation_id=a.conversation_id
+    join public.conversations c on c.id=a.conversation_id
+    where a.user_id=auth.uid() and b.user_id=v_recipient and c.status in ('pending','active')
+  ) then raise exception 'An existing conversation already exists'; end if;
+  insert into public.conversations(created_by,status) values(auth.uid(),'pending') returning id into v_conversation_id;
+  insert into public.conversation_participants(conversation_id,user_id) values
+    (v_conversation_id,auth.uid()),(v_conversation_id,v_recipient);
+  insert into public.messages(conversation_id,sender_user_id,body)
+    values(v_conversation_id,auth.uid(),trim(p_message));
+  return v_conversation_id;
+end; $;
+revoke all on function public.create_contact_request_for_model(uuid,text) from public;
+grant execute on function public.create_contact_request_for_model(uuid,text) to authenticated;
 create or replace function public.respond_to_contact_request(p_conversation_id uuid,p_accept boolean)
 returns void language plpgsql security definer set search_path=public,auth
 as $$
