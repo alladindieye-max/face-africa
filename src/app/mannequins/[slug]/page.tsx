@@ -137,7 +137,7 @@ export default async function ModelProfilePage({ params }: { params: Promise<{ s
         {p.agency_name && <><h3>Représentation</h3><p>{p.agency_name}</p></>}
         {publicMeasurements.length > 0 && <><h3>Mensurations et caractéristiques</h3><dl className="measurement-list">{publicMeasurements.map(([key, value]) => <div key={key} style={{ display: 'flex', gap: 8, marginBottom: 6 }}><dt style={{ fontWeight: 600 }}>{measurementLabels[key]} :</dt><dd>{String(value)}</dd></div>)}</dl></>}
         <p className="notice no-print">Pour contacter ce mannequin, passez par FACEAFRICA. Les coordonnées personnelles ne sont pas affichées publiquement.</p>
-        <Link className="button primary no-print" href={`/shooting-photo?model=${encodeURIComponent(p.display_name)}`}>Contacter via FACEAFRICA</Link>
+        <Link className="button primary no-print" href={`/messages?model=${encodeURIComponent(p.id)}`}>Contacter ce mannequin ↗</Link>
       </section>
     </main>
     <footer className="footer no-print"><div className="wrap footer-inner"><strong>FACEAFRICA</strong><Link href="/mannequins">Retour au catalogue</Link></div></footer>
