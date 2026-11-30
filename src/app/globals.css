@@ -517,3 +517,29 @@
  .fa-chat-compose .button{min-width:82px}
  .fa-chat-bubble{max-width:90%}
 }
+
+
+/* FACEAFRICA notification center */
+.fa-notifications-page{padding:44px 0 80px;max-width:1000px}
+.fa-notification-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fa-notification-list{display:grid;gap:10px;margin-top:18px}
+.fa-notification-item{display:flex;align-items:flex-start;gap:16px;padding:19px 20px;border:1px solid var(--line);border-radius:15px;background:var(--white)}
+.fa-notification-item.is-unread{background:#fff8f0;border-color:#d9b99f}
+.fa-notification-symbol{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#f0e0d2;color:var(--deep);font-size:18px}
+.fa-notification-copy{flex:1;min-width:0}
+.fa-notification-copy strong{display:block;color:var(--deep)}
+.fa-notification-copy p{margin:6px 0;color:var(--muted);font-size:13px;line-height:1.6}
+.fa-notification-copy time{font-size:11px;color:#8b786a}
+.fa-notification-controls{display:grid;justify-items:end;gap:8px}
+.fa-notification-open{font-size:12px;font-weight:700;color:var(--clay);text-decoration:none}
+.fa-notification-controls button,.fa-mark-all{border:0;background:transparent;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer}
+.fa-mark-all{font-size:13px;color:var(--clay);margin:4px 0}
+.fa-notification-empty{padding:70px 20px;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:18px}
+.fa-notification-empty>span{font-size:34px;color:var(--clay)}
+.fa-notification-empty h2{font-size:28px}
+.fa-notification-empty p{color:var(--muted)}
+.fa-new-contact{display:grid;gap:12px;margin:0 0 22px;padding:24px;background:var(--white);border:1px solid var(--line);border-radius:18px}
+.fa-new-contact h2{font-size:28px;margin:0}
+.fa-new-contact p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.fa-new-contact textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+@media(max-width:650px){.fa-notification-item{gap:10px;padding:14px;flex-wrap:wrap}.fa-notification-controls{width:100%;display:flex;justify-content:flex-end}.fa-notifications-page{padding-top:28px;padding-bottom:110px}.fa-notification-actions{width:100%}}
