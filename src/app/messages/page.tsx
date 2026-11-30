@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { createSupabaseBrowserClient } from '@/lib/supabase-browser';
 
 type Conversation = { id:string; status:'pending'|'active'|'declined'|'blocked'; created_by:string; last_message_at:string; other_id:string; other_name:string; other_role:string };
@@ -10,7 +9,6 @@ type Message = { id:string; conversation_id:string; sender_user_id:string; body:
 
 export default function MessagesPage(){
  const client=createSupabaseBrowserClient();
- const params=useSearchParams();
  const [uid,setUid]=useState('');
  const [items,setItems]=useState<Conversation[]>([]);
  const [selected,setSelected]=useState('');
@@ -21,7 +19,7 @@ export default function MessagesPage(){
  const [error,setError]=useState('');
  const [notice,setNotice]=useState('');
  const active=items.find(item=>item.id===selected)||null;
- const pendingIncoming=useMemo(()=>items.filter(item=>item.status==='pending'&&item.other_id===uid).length,[items,uid]);
+ const pendingIncoming=useMemo(()=>items.filter(item=>item.status==='pending'&&item.created_by!==uid).length,[items,uid]);
 
  const load=useCallback(async()=>{
   if(!client){setError('Service de messagerie indisponible.');setLoading(false);return;}
@@ -32,22 +30,19 @@ export default function MessagesPage(){
   if(linkError){setError('La messagerie est en cours de configuration. Réessayez après son activation.');setLoading(false);return;}
   const ids=(links||[]).map((row:any)=>row.conversation_id);
   if(!ids.length){setItems([]);setLoading(false);return;}
-  const {data:participants}=await client.from('conversation_participants').select('conversation_id,user_id').in('conversation_id',ids).neq('user_id',user.id);
-  const otherIds=[...new Set((participants||[]).map((row:any)=>row.user_id))];
-  const {data:profiles}=otherIds.length?await client.from('user_profiles').select('id,first_name,last_name,role').in('id',otherIds):{data:[] as any[]};
+  const {data:contacts}=await client.rpc('get_conversation_contacts',{p_conversation_ids:ids});
   const next=(links||[]).map((row:any)=>{
-   const other=(participants||[]).find((p:any)=>p.conversation_id===row.conversation_id);
-   const profile=(profiles||[]).find((p:any)=>p.id===other?.user_id);
+   const other=(contacts||[]).find((p:any)=>p.conversation_id===row.conversation_id);
    const c=Array.isArray(row.conversations)?row.conversations[0]:row.conversations;
-   return c?{...c,other_id:other?.user_id||'',other_name:[profile?.first_name,profile?.last_name].filter(Boolean).join(' ')||'Membre FACEAFRICA',other_role:profile?.role||'professional'}:null;
+   return c?{...c,other_id:other?.user_id||'',other_name:[other?.first_name,other?.last_name].filter(Boolean).join(' ')||'Membre FACEAFRICA',other_role:other?.role||'professional'}:null;
   }).filter(Boolean) as Conversation[];
   next.sort((a,b)=>new Date(b.last_message_at).getTime()-new Date(a.last_message_at).getTime());
   setItems(next);
-  const requested=params.get('conversation');
+  const requested=new URLSearchParams(window.location.search).get('conversation');
   if(requested&&next.some(c=>c.id===requested))setSelected(requested);
   else if(!selected&&next.length)setSelected(next[0].id);
   setLoading(false);
- },[client,params,selected]);
+ },[client,selected]);
 
  const loadMessages=useCallback(async(id:string)=>{
   if(!client||!id)return;
