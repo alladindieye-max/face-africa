@@ -89,7 +89,7 @@ export default function MessagesPage(){
   setNotice(accept?'Demande acceptée. Vous pouvez maintenant échanger.':'Demande refusée.');await load();
  }
  return <main className="wrap fa-messages-page" id="contenu-principal">
-  <div className="fa-messages-heading"><div><span className="eyebrow">ESPACE PRIVÉ · FACEAFRICA</span><h1>Messages</h1><p className="muted">Vos échanges professionnels, au même endroit.</p></div><Link className="button" href="/espace">Retour à mon espace</Link></div>
+  <div className="fa-messages-heading"><div><span className="eyebrow">ESPACE PRIVÉ · FACEAFRICA</span><h1>Messages</h1><p className="muted">Vos échanges professionnels, au même endroit.</p></div><div className="fa-notification-actions"><Link className="button" href="/notifications">Notifications ↗</Link><Link className="button" href="/espace">Mon espace</Link></div></div>
   {error&&<p className="fa-message-alert" role="alert">{error}</p>}{notice&&<p className="fa-message-notice" role="status">{notice}</p>}
   {modelTarget&&<form className="fa-new-contact" onSubmit={startContact}><span className="eyebrow">NOUVELLE DEMANDE PROFESSIONNELLE</span><h2>Contacter ce mannequin</h2><p>Présentez-vous et expliquez brièvement votre projet. Le mannequin pourra accepter ou refuser la demande avant le début de la conversation.</p><textarea value={requestText} onChange={e=>setRequestText(e.target.value)} rows={4} maxLength={4000} required aria-label="Votre message de contact"/><button className="button primary" disabled={busy||!requestText.trim()}>{busy?'Envoi…':'Envoyer une demande de contact'}</button></form>}
   <section className="fa-messenger">
