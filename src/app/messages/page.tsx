@@ -18,6 +18,8 @@ export default function MessagesPage(){
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const [notice,setNotice]=useState('');
+ const [modelTarget,setModelTarget]=useState('');
+ const [requestText,setRequestText]=useState('Bonjour, je souhaite échanger avec vous au sujet d’un projet professionnel.');
  const active=items.find(item=>item.id===selected)||null;
  const pendingIncoming=useMemo(()=>items.filter(item=>item.status==='pending'&&item.created_by!==uid).length,[items,uid]);
 
@@ -52,7 +54,7 @@ export default function MessagesPage(){
   await client.from('conversation_participants').update({last_read_at:new Date().toISOString()}).eq('conversation_id',id).eq('user_id',uid);
  },[client,uid]);
 
- useEffect(()=>{void load();},[load]);
+ useEffect(()=>{setModelTarget(new URLSearchParams(window.location.search).get('model')||'');void load();},[load]);
  useEffect(()=>{if(selected)void loadMessages(selected);else setMessages([]);},[selected,loadMessages]);
  useEffect(()=>{
   if(!client||!selected)return;
@@ -64,6 +66,12 @@ export default function MessagesPage(){
   return()=>{void client.removeChannel(channel);};
  },[client,selected,uid]);
 
+ async function startContact(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();if(!client||!modelTarget||!requestText.trim())return;setBusy(true);setError('');
+  const {data,error:startError}=await client.rpc('create_contact_request_for_model',{p_model_profile_id:modelTarget,p_message:requestText.trim()});
+  setBusy(false);if(startError){setError(startError.message.includes('existing conversation')?'Une conversation existe déjà avec ce mannequin. Consultez votre boîte de réception.':'Impossible d’envoyer la demande. Connectez-vous et réessayez.');return;}
+  window.location.assign('/messages?conversation='+encodeURIComponent(data));
+ }
  async function send(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(!client||!active||!draft.trim())return;
   if(active.status!=='active'){setError('Acceptez la demande de contact avant de répondre.');return;}
@@ -83,6 +91,7 @@ export default function MessagesPage(){
  return <main className="wrap fa-messages-page" id="contenu-principal">
   <div className="fa-messages-heading"><div><span className="eyebrow">ESPACE PRIVÉ · FACEAFRICA</span><h1>Messages</h1><p className="muted">Vos échanges professionnels, au même endroit.</p></div><Link className="button" href="/espace">Retour à mon espace</Link></div>
   {error&&<p className="fa-message-alert" role="alert">{error}</p>}{notice&&<p className="fa-message-notice" role="status">{notice}</p>}
+  {modelTarget&&<form className="fa-new-contact" onSubmit={startContact}><span className="eyebrow">NOUVELLE DEMANDE PROFESSIONNELLE</span><h2>Contacter ce mannequin</h2><p>Présentez-vous et expliquez brièvement votre projet. Le mannequin pourra accepter ou refuser la demande avant le début de la conversation.</p><textarea value={requestText} onChange={e=>setRequestText(e.target.value)} rows={4} maxLength={4000} required aria-label="Votre message de contact"/><button className="button primary" disabled={busy||!requestText.trim()}>{busy?'Envoi…':'Envoyer une demande de contact'}</button></form>}
   <section className="fa-messenger">
    <aside className="fa-inbox"><div className="fa-inbox-title"><h2>Boîte de réception</h2>{pendingIncoming>0&&<span className="fa-unread-count">{pendingIncoming}</span>}</div>
     {loading?<p className="muted">Chargement des conversations…</p>:items.length===0?<div className="fa-empty-inbox"><span>✉</span><strong>Votre boîte est prête</strong><p>Les demandes de contact des photographes, marques et professionnels apparaîtront ici.</p></div>:items.map(item=><button key={item.id} type="button" className={'fa-conversation-item '+(selected===item.id?'is-selected':'')} onClick={()=>setSelected(item.id)}><span className="fa-conversation-avatar">{item.other_name.slice(0,1).toUpperCase()}</span><span className="fa-conversation-meta"><strong>{item.other_name}</strong><small>{item.other_role==='model'?'Mannequin':item.other_role==='photographer'?'Photographe':'Professionnel'}</small><small>{item.status==='pending'?(item.created_by===uid?'Demande envoyée':'Nouvelle demande de contact'):item.status==='active'?'Conversation active':item.status==='declined'?'Demande refusée':'Conversation indisponible'}</small></span><span className="fa-conversation-time">{new Date(item.last_message_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})}</span></button>)}
