@@ -94,3 +94,37 @@
 @media(max-width:760px){.fa-app{grid-template-columns:1fr}.fa-sidebar{position:relative;height:auto;overflow:visible;display:flex;flex-direction:row;flex-wrap:wrap;padding:13px;gap:5px}.fa-logo{width:100%;margin:0 6px 8px}.fa-nav-label{width:100%;margin:9px 7px 3px}.fa-nav-link{flex:1 1 auto;min-height:36px}.fa-main{padding:19px 14px 28px;gap:16px}.fa-welcome{min-height:0;padding:24px 21px}.fa-welcome-signature{display:none}.fa-welcome h2{font-size:29px}.fa-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fa-kpi{min-height:120px;padding:17px}.fa-kpi-number{font-size:31px}.fa-columns{grid-template-columns:1fr}.fa-card{padding:17px}.fa-top{align-items:flex-start}.fa-row{gap:7px}.fa-search{width:100%}}
 @media(max-width:390px){.fa-kpis{grid-template-columns:1fr}.fa-welcome-actions{display:grid}.fa-welcome-actions a{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.fa-kpi,.fa-nav-link,.fa-button,.fa-welcome-actions a{transition:none}.fa-kpi:hover,.fa-nav-link:hover,.fa-button:hover{transform:none}}
+
+/* Messagerie administrative FACEAFRICA */
+.fa-admin-messages{max-width:none}
+.fa-admin-search{padding:18px 22px}
+.fa-admin-search .fa-field{margin:0}
+.fa-admin-search-row{display:flex;gap:10px;align-items:center}
+.fa-admin-search-row input{flex:1;min-width:0;padding:12px 14px;border:1px solid #dfcdbd;border-radius:10px;background:#fffaf4}
+.fa-admin-search-results{margin-top:12px;border-top:1px solid #efe3d6}
+.fa-admin-user-result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #efe3d6}
+.fa-admin-user-result>div,.fa-admin-thread-copy,.fa-admin-chat-header>div:last-child{display:grid;gap:4px;min-width:0}
+.fa-admin-user-result small,.fa-admin-thread small,.fa-admin-chat-header small{font-size:10px;color:#897569}
+.fa-admin-messenger{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;min-height:540px}
+.fa-admin-inbox{align-self:stretch;min-width:0}
+.fa-admin-thread{display:flex;width:100%;align-items:center;gap:11px;padding:13px 4px;border:0;border-bottom:1px solid #efe3d6;background:transparent;text-align:left;cursor:pointer;color:#352319}
+.fa-admin-thread.is-selected{background:#f6eee6;border-radius:10px;padding-left:9px;padding-right:9px}
+.fa-admin-avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#eee3d8;color:#684a37;font:600 17px Georgia,serif}
+.fa-admin-thread-copy{flex:1}
+.fa-admin-thread-copy strong{font-size:12px}
+.fa-admin-chat{display:flex;flex-direction:column;min-height:540px;min-width:0}
+.fa-admin-chat-header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #efe3d6}
+.fa-admin-chat-header strong{font-size:13px}
+.fa-admin-chat-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;max-height:490px;padding:18px 2px}
+.fa-admin-bubble{align-self:flex-start;max-width:min(78%,620px);padding:11px 14px;border-radius:14px 14px 14px 4px;background:#f3eee8}
+.fa-admin-bubble.is-admin{align-self:flex-end;background:#573b2d;color:#fffaf4;border-radius:14px 14px 4px 14px}
+.fa-admin-bubble p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.65}
+.fa-admin-bubble time{display:block;margin-top:6px;font-size:9px;opacity:.65;text-align:right}
+.fa-admin-compose{display:flex;align-items:flex-end;gap:10px;padding-top:14px;border-top:1px solid #efe3d6}
+.fa-admin-compose textarea{flex:1;min-width:0;resize:vertical;padding:12px;border:1px solid #dfcdbd;border-radius:10px;background:#fffaf4;color:#241a15;font:inherit;font-size:12px}
+.fa-chat-empty{display:grid;place-content:center;justify-items:center;flex:1;min-height:300px;text-align:center;color:#897569}
+.fa-chat-empty>span{font-size:30px;color:#bd8c63}
+.fa-chat-empty h2{font:600 22px Georgia,serif;color:#352319;margin:12px 0 4px}
+.fa-chat-empty p{max-width:380px;font-size:12px;line-height:1.7}
+@media(max-width:900px){.fa-admin-messenger{grid-template-columns:1fr}.fa-admin-inbox{max-height:300px;overflow:auto}.fa-admin-chat{min-height:440px}}
+@media(max-width:560px){.fa-admin-search-row,.fa-admin-compose{align-items:stretch;flex-direction:column}.fa-admin-search-row button,.fa-admin-compose button{width:100%}.fa-admin-user-result{align-items:flex-start;flex-direction:column}.fa-admin-bubble{max-width:92%}}
