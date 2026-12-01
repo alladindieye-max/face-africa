@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { createSupabaseBrowserClient } from '@/lib/supabase-browser';
-import './admin.css';
+import '../admin.css';
 
 type UserRow = { id:string; role:string|null; first_name:string|null; last_name:string|null; email:string|null };
 type ConversationRow = { id:string; user_id:string; created_by_admin_id:string; created_at:string; last_message_at:string };
