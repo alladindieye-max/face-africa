@@ -26,8 +26,10 @@ create index if not exists admin_messages_unread_idx
 alter table public.admin_conversations enable row level security;
 alter table public.admin_messages enable row level security;
 
-grant select, insert, update on public.admin_conversations to authenticated;
-grant select, insert, update on public.admin_messages to authenticated;
+revoke all on public.admin_conversations, public.admin_messages from public, anon, authenticated;
+grant select, insert on public.admin_conversations to authenticated;
+grant select, insert on public.admin_messages to authenticated;
+grant update (read_at) on public.admin_messages to authenticated;
 
 drop policy if exists "Admins and owners read admin conversations" on public.admin_conversations;
 create policy "Admins and owners read admin conversations"
