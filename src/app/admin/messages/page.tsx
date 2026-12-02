@@ -19,6 +19,7 @@ export default function AdminMessagesPage(){
  const [error,setError]=useState('');
  const [notice,setNotice]=useState('');
  const [items,setItems]=useState<InboxItem[]>([]);
+ const [members,setMembers]=useState<UserRow[]>([]);
  const [selected,setSelected]=useState('');
  const [messages,setMessages]=useState<MessageRow[]>([]);
  const [draft,setDraft]=useState('');
@@ -35,8 +36,11 @@ export default function AdminMessagesPage(){
   const {data:profile,error:profileError}=await client.from('user_profiles').select('role').eq('id',user.id).maybeSingle();
   if(profileError||profile?.role!=='admin'){setAllowed(false);setLoading(false);return;}
   setAdminId(user.id);setAllowed(true);
+  const {data:memberRows,error:membersError}=await client.from('user_profiles').select('id,role,first_name,last_name,email').order('created_at',{ascending:false}).limit(500);
+  if(membersError){setError('Impossible de charger les membres. Vérifiez les autorisations administrateur.');setLoading(false);return;}
+  setMembers((memberRows||[]) as UserRow[]);
   const {data:conversations,error:conversationError}=await client.from('admin_conversations').select('id,user_id,created_by_admin_id,created_at,last_message_at').order('last_message_at',{ascending:false}).limit(200);
-  if(conversationError){setError('La messagerie administrative attend son activation dans Supabase.');setLoading(false);return;}
+  if(conversationError){setError('La liste des membres est disponible. Les conversations seront activées après la configuration de la messagerie dans Supabase.');setItems([]);setLoading(false);return;}
   const rows=(conversations||[]) as ConversationRow[];
   if(!rows.length){setItems([]);setLoading(false);return;}
   const ids=rows.map(row=>row.user_id);
@@ -119,6 +123,9 @@ export default function AdminMessagesPage(){
    {error&&<p className="fa-notice" role="alert">{error}</p>}{notice&&<p className="fa-notice" role="status">{notice}</p>}
    <section className="fa-card fa-admin-search"><form onSubmit={searchUsers}><div className="fa-field"><label htmlFor="admin-user-search">Démarrer ou retrouver une conversation</label><div className="fa-admin-search-row"><input id="admin-user-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Nom, prénom ou adresse e-mail…" maxLength={120}/><button className="fa-button fa-primary" disabled={searching||!query.trim()}>{searching?'Recherche…':'Rechercher un membre'}</button></div></div></form>
     {results.length>0&&<div className="fa-admin-search-results">{results.map(person=><div key={person.id} className="fa-admin-user-result"><div><strong>{[person.first_name,person.last_name].filter(Boolean).join(' ')||'Membre FACEAFRICA'}</strong><small>{person.email||'E-mail non renseigné'} · {person.role||'Membre'}</small></div><button className="fa-button" disabled={busy} onClick={()=>void openConversation(person)}>Ouvrir l’échange</button></div>)}</div>}
+   </section>
+   <section className="fa-card fa-admin-members"><div className="fa-top"><div><h2 className="fa-subtitle">Tous les membres</h2><p className="fa-muted">Comptes inscrits sur FACEAFRICA</p></div><span className="fa-pill">{members.length} membres</span></div>
+    {members.length===0?<div className="fa-empty">Aucun membre à afficher.</div>:<div className="fa-admin-search-results">{members.filter(person=>person.id!==adminId).map(person=><div key={person.id} className="fa-admin-user-result"><div><strong>{[person.first_name,person.last_name].filter(Boolean).join(' ')||'Membre FACEAFRICA'}</strong><small>{person.email||'E-mail non renseigné'} · {person.role==='model'?'Mannequin':person.role==='advertiser'?'Professionnel':person.role==='admin'?'Administrateur':'Membre'}</small></div><button className="fa-button" type="button" disabled title="La création des conversations sera disponible après activation de la messagerie Supabase">Contacter bientôt</button></div>)}</div>}
    </section>
    <section className="fa-admin-messenger">
     <aside className="fa-card fa-admin-inbox"><div className="fa-top"><h2 className="fa-subtitle">Conversations</h2><span className="fa-pill">{items.length}</span></div>
