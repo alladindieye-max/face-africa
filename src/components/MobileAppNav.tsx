@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { createSupabaseBrowserClient } from '@/lib/supabase-browser';
 
 const primaryItems = [
   { href: '/', label: 'Accueil', icon: '⌂' },
@@ -11,18 +13,31 @@ const primaryItems = [
   { href: '/photographes', label: 'Photo', icon: '▧' },
 ];
 
-const moreItems = [
-  { href: '/academy', label: 'Academy' },
-  { href: '/marques', label: 'Marques' },
-  { href: '/articles', label: 'Articles' },
-  { href: '/shooting-photo', label: 'Shooting photo' },
-  { href: '/connexion', label: 'Connexion' },
-  { href: '/inscription', label: 'Créer mon profil' },
-];
-
 export default function MobileAppNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [role, setRole] = useState<string | null>(null);
+  useEffect(() => {
+    const client = createSupabaseBrowserClient();
+    if (!client) return;
+    void client.auth.getSession().then(async ({ data }) => {
+      const nextUser = data.session?.user ?? null; setUser(nextUser);
+      if (nextUser) { const { data: account } = await client.from('user_profiles').select('role').eq('id', nextUser.id).maybeSingle(); setRole(account?.role || 'model'); }
+      else setRole(null);
+    });
+    const { data } = client.auth.onAuthStateChange((_event, session) => {
+      const nextUser = session?.user ?? null; setUser(nextUser);
+      if (!nextUser) { setRole(null); return; }
+      void client.from('user_profiles').select('role').eq('id', nextUser.id).maybeSingle().then(({ data: account }) => setRole(account?.role || 'model'));
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  const moreItems = user
+    ? role === 'admin'
+      ? [{ href: '/admin', label: 'Administration' }, { href: '/academy', label: 'Academy' }, { href: '/marques', label: 'Marques' }, { href: '/articles', label: 'Articles' }, { href: '/shooting-photo', label: 'Shooting photo' }]
+      : [{ href: '/academy', label: 'Academy' }, { href: '/marques', label: 'Marques' }, { href: '/articles', label: 'Articles' }, { href: '/shooting-photo', label: 'Shooting photo' }, { href: '/espace', label: 'Mon espace mannequin' }]
+    : [{ href: '/academy', label: 'Academy' }, { href: '/marques', label: 'Marques' }, { href: '/articles', label: 'Articles' }, { href: '/shooting-photo', label: 'Shooting photo' }, { href: '/connexion', label: 'Connexion' }, { href: '/inscription', label: 'Créer mon profil' }];
   const isActive = (href: string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 
   return (
