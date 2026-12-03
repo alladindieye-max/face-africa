@@ -43,8 +43,8 @@ export default function ConnexionPage() {
   }
 
   return <main className="wrap" style={{ maxWidth: 620 }}>
-    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link><Link href="/" className="button">Accueil</Link></div></header>
-    <section className="page-title"><div className="eyebrow">Espace personnel</div><h1>Connexion</h1><p className="lead">Connectez-vous à votre compte FACEAFRICA.</p></section>
+    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">M</span><span>MODAYA</span></Link><Link href="/" className="button">Accueil</Link></div></header>
+    <section className="page-title"><div className="eyebrow">Espace personnel</div><h1>Connexion</h1><p className="lead">Connectez-vous à votre compte MODAYA.</p></section>
     <form className="feature" onSubmit={submit}>
       <div className="field"><label htmlFor="email">Adresse email</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={320}/></div>
       <div className="field" style={{ marginTop: 16 }}><label htmlFor="password">Mot de passe</label><div style={{display:"flex",gap:8,alignItems:"stretch"}}><input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required style={{flex:1,minWidth:0}}/><button type="button" className="button" onClick={()=>setShowPassword(value=>!value)} aria-controls="password" aria-pressed={showPassword} style={{whiteSpace:"nowrap"}}>{showPassword ? "Masquer" : "Afficher"}</button></div></div>
