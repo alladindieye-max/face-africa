@@ -29,7 +29,7 @@ export default function MotDePasseOubliePage() {
   }
 
   return <main className="wrap" style={{ maxWidth: 620 }}>
-    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link><Link href="/connexion" className="button">Connexion</Link></div></header>
+    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">M</span><span>MODAYA</span></Link><Link href="/connexion" className="button">Connexion</Link></div></header>
     <section className="page-title"><div className="eyebrow">Sécurité du compte</div><h1>Mot de passe oublié ?</h1><p className="lead">Indiquez l’adresse email de votre compte pour demander un lien de récupération.</p></section>
     <form className="feature" onSubmit={submit}>
       <div className="field"><label htmlFor="email">Adresse email</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={320}/></div>
