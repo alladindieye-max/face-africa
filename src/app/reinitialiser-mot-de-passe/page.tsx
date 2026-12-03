@@ -36,7 +36,7 @@ export default function ReinitialiserMotDePassePage() {
   }
 
   return <main className="wrap" style={{ maxWidth: 620 }}>
-    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link><Link href="/connexion" className="button">Connexion</Link></div></header>
+    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">M</span><span>MODAYA</span></Link><Link href="/connexion" className="button">Connexion</Link></div></header>
     <section className="page-title"><div className="eyebrow">Sécurité du compte</div><h1>Choisir un nouveau mot de passe</h1><p className="lead">Utilisez au moins 12 caractères.</p></section>
     <form className="feature" onSubmit={submit}>
       <div className="field"><label htmlFor="password">Nouveau mot de passe</label><input id="password" name="password" type="password" autoComplete="new-password" minLength={12} required/></div>
