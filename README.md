@@ -1,6 +1,6 @@
-# FACEAFRICA V2
+# MODAYA
 
-Refonte full-stack progressive de FACEAFRICA, en conservant l'identité visuelle terre cuite / sable / brun de la V1. Le prototype original est conservé dans `public/v1-prototype.html`.
+Plateforme numérique dédiée à la digitalisation de l’industrie de la mode africaine. MODAYA conserve l’architecture et les fonctionnalités de l’application existante. Le prototype original est conservé dans `public/v1-prototype.html`.
 
 ## Architecture
 
