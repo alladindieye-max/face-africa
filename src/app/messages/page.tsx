@@ -41,7 +41,7 @@ export default function MessagesPage(){
   const next=participantRows.map(row=>{
    const other=contactRows.find(person=>person.conversation_id===row.conversation_id);
    const conversation=Array.isArray(row.conversations)?row.conversations[0]:row.conversations;
-   return conversation?{...conversation,other_id:other?.user_id||'',other_name:[other?.first_name,other?.last_name].filter((name):name is string=>Boolean(name)).join(' ')||'Membre FACEAFRICA',other_role:other?.role||'professional'}:null;
+   return conversation?{...conversation,other_id:other?.user_id||'',other_name:[other?.first_name,other?.last_name].filter((name):name is string=>Boolean(name)).join(' ')||'Membre MODAYA',other_role:other?.role||'professional'}:null;
   }).filter((item):item is Conversation=>item!==null);
   next.sort((a,b)=>new Date(b.last_message_at).getTime()-new Date(a.last_message_at).getTime());
   setItems(next);
@@ -63,7 +63,7 @@ export default function MessagesPage(){
  useEffect(()=>{if(selected)void loadMessages(selected);else setMessages([]);},[selected,loadMessages]);
  useEffect(()=>{
   if(!client||!selected)return;
-  const channel=client.channel('faceafrica-messages-'+selected).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+selected},payload=>{
+  const channel=client.channel('modaya-messages-'+selected).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+selected},payload=>{
    const incoming=payload.new as Message;
    setMessages(old=>old.some(m=>m.id===incoming.id)?old:[...old,incoming]);
    if(incoming.sender_user_id!==uid)void client.from('conversation_participants').update({last_read_at:new Date().toISOString()}).eq('conversation_id',selected).eq('user_id',uid);
@@ -94,7 +94,7 @@ export default function MessagesPage(){
   setNotice(accept?'Demande acceptée. Vous pouvez maintenant échanger.':'Demande refusée.');await load();
  }
  return <main className="wrap fa-messages-page" id="contenu-principal">
-  <div className="fa-messages-heading"><div><span className="eyebrow">ESPACE PRIVÉ · FACEAFRICA</span><h1>Messages</h1><p className="muted">Vos échanges professionnels, au même endroit.</p></div><div className="fa-notification-actions"><Link className="button" href="/notifications">Notifications ↗</Link><Link className="button" href="/espace">Mon espace</Link></div></div>
+  <div className="fa-messages-heading"><div><span className="eyebrow">ESPACE PRIVÉ · MODAYA</span><h1>Messages</h1><p className="muted">Vos échanges professionnels, au même endroit.</p></div><div className="fa-notification-actions"><Link className="button" href="/notifications">Notifications ↗</Link><Link className="button" href="/espace">Mon espace</Link></div></div>
   {error&&<p className="fa-message-alert" role="alert">{error}</p>}{notice&&<p className="fa-message-notice" role="status">{notice}</p>}
   {modelTarget&&<form className="fa-new-contact" onSubmit={startContact}><span className="eyebrow">NOUVELLE DEMANDE PROFESSIONNELLE</span><h2>Contacter ce mannequin</h2><p>Présentez-vous et expliquez brièvement votre projet. Le mannequin pourra accepter ou refuser la demande avant le début de la conversation.</p><textarea value={requestText} onChange={e=>setRequestText(e.target.value)} rows={4} maxLength={4000} required aria-label="Votre message de contact"/><button className="button primary" disabled={busy||!requestText.trim()}>{busy?'Envoi…':'Envoyer une demande de contact'}</button></form>}
   <section className="fa-messenger">
@@ -103,7 +103,7 @@ export default function MessagesPage(){
    </aside>
    <section className="fa-chat-panel">
     {!active?<div className="fa-chat-empty"><span>✦</span><h2>Faites grandir vos collaborations</h2><p>Sélectionnez une conversation pour commencer.</p></div>:<>
-     <header className="fa-chat-header"><span className="fa-conversation-avatar">{active.other_name.slice(0,1).toUpperCase()}</span><div><strong>{active.other_name}</strong><small>{active.status==='active'?'Échange privé FACEAFRICA':active.created_by===uid?'Demande en attente de réponse':'Vous a contacté(e)'}</small></div></header>
+     <header className="fa-chat-header"><span className="fa-conversation-avatar">{active.other_name.slice(0,1).toUpperCase()}</span><div><strong>{active.other_name}</strong><small>{active.status==='active'?'Échange privé MODAYA':active.created_by===uid?'Demande en attente de réponse':'Vous a contacté(e)'}</small></div></header>
      {active.status==='pending'&&active.created_by!==uid&&<div className="fa-contact-request"><strong>Cette personne souhaite entrer en contact avec vous.</strong><p>Vous pouvez accepter la demande pour poursuivre la conversation, ou la refuser.</p><div><button className="button primary" disabled={busy} onClick={()=>void respond(true)}>Accepter la demande</button><button className="button" disabled={busy} onClick={()=>void respond(false)}>Refuser</button></div></div>}
      <div className="fa-chat-messages">{messages.map(message=><article key={message.id} className={'fa-chat-bubble '+(message.sender_user_id===uid?'is-mine':'')}><p>{message.body}</p><time>{new Date(message.created_at).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time></article>)}</div>
      {active.status==='active'?<form className="fa-chat-compose" onSubmit={send}><textarea value={draft} onChange={e=>setDraft(e.target.value)} maxLength={4000} rows={2} placeholder="Écrire un message professionnel…" aria-label="Votre message" required/><button className="button primary" disabled={busy||!draft.trim()}>{busy?'Envoi…':'Envoyer'}</button></form>:<p className="fa-chat-footnote">{active.status==='pending'?'La conversation sera ouverte après acceptation de la demande.':active.status==='declined'?'Cette demande a été refusée.':'Cette conversation n’est pas disponible.'}</p>}
