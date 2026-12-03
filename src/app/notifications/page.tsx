@@ -24,7 +24,7 @@ export default function NotificationsPage(){
  useEffect(()=>{void load();},[load]);
  useEffect(()=>{
   if(!client||!uid)return;
-  const channel=client.channel('faceafrica-notifications-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'recipient_user_id=eq.'+uid},payload=>{
+  const channel=client.channel('modaya-notifications-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'recipient_user_id=eq.'+uid},payload=>{
    const notice=payload.new as Notice;setItems(old=>old.some(item=>item.id===notice.id)?old:[notice,...old]);
   }).subscribe();
   return()=>{void client.removeChannel(channel);};
@@ -49,7 +49,7 @@ export default function NotificationsPage(){
   return '/messages';
  }
  return <main className="wrap fa-notifications-page" id="contenu-principal">
-  <div className="fa-messages-heading"><div><span className="eyebrow">VOTRE ACTIVITÉ · FACEAFRICA</span><h1>Notifications</h1><p className="muted">{unread?unread+' notification(s) non lue(s)':'Vous êtes à jour.'}</p></div><div className="fa-notification-actions"><Link className="button" href="/messages">Messages</Link><Link className="button" href="/espace">Mon espace</Link></div></div>
+  <div className="fa-messages-heading"><div><span className="eyebrow">VOTRE ACTIVITÉ · MODAYA</span><h1>Notifications</h1><p className="muted">{unread?unread+' notification(s) non lue(s)':'Vous êtes à jour.'}</p></div><div className="fa-notification-actions"><Link className="button" href="/messages">Messages</Link><Link className="button" href="/espace">Mon espace</Link></div></div>
   {error&&<p className="fa-message-alert" role="alert">{error}</p>}
   {unread>0&&<button type="button" className="fa-mark-all" onClick={()=>void markAllRead()}>Tout marquer comme lu</button>}
   <section className="fa-notification-list">
