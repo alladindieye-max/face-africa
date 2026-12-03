@@ -29,7 +29,7 @@ export default function CastingApplyButton({ castingId, isDemo = false, allowDem
     }
     if (profile.status !== 'published') {
       setBusy(false); setKind('info');
-      setMessage('Votre profil doit être publié et validé par FACEAFRICA avant de pouvoir candidater.');
+      setMessage('Votre profil doit être publié et validé par MODAYA avant de pouvoir candidater.');
       return;
     }
     const { error } = await client.from('casting_applications').insert({
@@ -71,6 +71,6 @@ export default function CastingApplyButton({ castingId, isDemo = false, allowDem
       {isDemo && !allowDemoTest ? 'Candidature désactivée (démo)' : isDemo ? (busy ? 'Envoi du test…' : 'Postuler (test technique)') : busy ? 'Envoi en cours…' : 'Postuler gratuitement'}
     </button>
     {message && <p role={kind==='error'?'alert':'status'} aria-live="polite" className="notice">{message} {message.includes('Connectez-vous') && <Link href="/connexion?next=%2Fcastings">Se connecter</Link>} {message.includes('Ouvrez votre espace') && <Link href="/espace">Mon espace</Link>}</p>}
-    <p className="muted">{isDemo && allowDemoTest ? 'Mode test Preview uniquement : cette candidature technique sera enregistrée dans la base partagée.' : 'La candidature est gratuite. Votre profil doit être publié et validé par FACEAFRICA.'}</p>
+    <p className="muted">{isDemo && allowDemoTest ? 'Mode test Preview uniquement : cette candidature technique sera enregistrée dans la base partagée.' : 'La candidature est gratuite. Votre profil doit être publié et validé par MODAYA.'}</p>
   </div>;
 }
