@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: { default: 'MODAYA — L’écosystème numérique de la mode africaine', template: '%s | MODAYA' },
   description: 'MODAYA connecte les talents, les marques et les professionnels pour digitaliser l’industrie de la mode africaine.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.modaya.com'),
-  openGraph: { title: 'MODAYA', description: 'L’écosystème numérique dédié à la mode africaine.', type: 'website', locale: 'fr_SN', images: ['/og-modaya.png'] },
-  twitter: { card: 'summary_large_image', title: 'MODAYA', description: 'African Fashion, Connected.', images: ['/og-modaya.png'] },
+  openGraph: { title: 'MODAYA', description: 'L’écosystème numérique dédié à la mode africaine.', type: 'website', locale: 'fr_SN', images: ['/og-modaya.svg'] },
+  twitter: { card: 'summary_large_image', title: 'MODAYA', description: 'African Fashion, Connected.', images: ['/og-modaya.svg'] },
   icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/favicon.svg' },
   appleWebApp: { capable: true, title: 'MODAYA' },
 };
