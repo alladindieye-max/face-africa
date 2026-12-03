@@ -43,7 +43,7 @@ export default function ConnexionPage() {
   }
 
   return <main className="wrap" style={{ maxWidth: 620 }}>
-    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>MODAYA</span></Link><Link href="/" className="button">Accueil</Link></div></header>
+    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><img className="modaya-brand-logo" src="/modaya-logo.svg" alt="MODAYA — The Digital Fashion Ecosystem" /></Link><Link href="/" className="button">Accueil</Link></div></header>
     <section className="page-title"><div className="eyebrow">Espace personnel</div><h1>Connexion</h1><p className="lead">Connectez-vous à votre compte MODAYA.</p></section>
     <form className="feature" onSubmit={submit}>
       <div className="field"><label htmlFor="email">Adresse email</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={320}/></div>
