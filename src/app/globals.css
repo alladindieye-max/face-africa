@@ -543,3 +543,35 @@
 .fa-new-contact p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
 .fa-new-contact textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
 @media(max-width:650px){.fa-notification-item{gap:10px;padding:14px;flex-wrap:wrap}.fa-notification-controls{width:100%;display:flex;justify-content:flex-end}.fa-notifications-page{padding-top:28px;padding-bottom:110px}.fa-notification-actions{width:100%}}
+
+/* MODAYA brand system — black, champagne gold and warm ivory */
+:root{--clay:#B88A45;--eyebrow:#A77A38;--sand:#F4EEE5;--deep:#171412;--ink:#171412;--white:#FFFCF7;--muted:#75685D;--line:#DED2C3;--shadow:0 18px 48px #20150f14}
+body{background:var(--sand);color:var(--ink)}
+.topbar{background:#fbf7f0f2;border-bottom:1px solid #d8c8b5;box-shadow:0 5px 24px #1a100b08}
+.site-global-header{backdrop-filter:blur(18px)}
+.brand{gap:0;color:#171412}
+.modaya-brand-logo{display:block;width:190px;height:auto;max-height:68px;object-fit:contain}
+.brand-mark{background:#090909;color:#D7A94F;border:1px solid #b88a45}
+.button{border-color:#b88a45;color:#8e652d;border-radius:999px;font-size:13px;letter-spacing:.015em}
+.button.primary{background:#171412;border-color:#171412;color:#e2b965;box-shadow:0 8px 20px #17141220}
+.button.primary:hover{background:#30251c;border-color:#30251c}
+.button:not(.primary):hover{background:#f1e4d1}
+.nav-links a:hover{color:#a77a38}
+.hero-fashion{background:radial-gradient(ellipse at 80% 18%,#4b3929 0,transparent 38%),linear-gradient(120deg,#0b0a09,#1d1712 62%,#2d2118);color:#fffaf4}
+.hero-fashion h1{color:#fffaf4}
+.hero-fashion h1 em{color:#d7a94f}
+.hero-fashion .eyebrow{color:#dfb968}
+.hero-fashion .lead{color:#e8ded1}
+.hero-fashion .button.primary{background:#d7a94f;border-color:#d7a94f;color:#171412}
+.hero-fashion .button:not(.primary){border-color:#b88a45;color:#f8efe3;background:#ffffff08}
+.hero-fashion .notice{color:#cfc0ad}
+.hero-fashion .fashion-frame{border-color:#e9ddcb;box-shadow:0 28px 70px #0008}
+.hero-fashion .fashion-caption{color:#e1b866}
+.section.alt{background:#fbf7f0}
+.feature,.model-card,.casting{border:1px solid #e3d6c6;box-shadow:0 14px 36px #2b1d120d}
+.feature-icon{background:#eee0c8;color:#98703a}
+.tag{background:#f2e8d8;color:#59452c}
+.footer{background:#100e0c;border-top:1px solid #b88a4555}
+.footer small{color:#d5c7b5}
+.footer a:hover{color:#e0b764}
+@media(max-width:680px){.modaya-brand-logo{width:150px;max-height:54px}.site-global-nav{gap:10px}.site-global-links{scrollbar-width:none}.site-global-links::-webkit-scrollbar{display:none}}
