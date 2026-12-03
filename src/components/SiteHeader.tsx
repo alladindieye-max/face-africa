@@ -71,7 +71,7 @@ export default function SiteHeader() {
     <>
     <header className="topbar site-global-header">
       <div className="wrap nav site-global-nav">
-        <Link href="/" className="brand" aria-label="FACEAFRICA — Accueil"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link>
+        <Link href="/" className="brand" aria-label="MODAYA — Accueil"><span className="brand-mark">M</span><span>MODAYA</span></Link>
         <nav className="nav-links site-global-links" aria-label="Navigation principale">
           <Link href="/mannequins">Mannequins</Link><Link href="/academy">Academy</Link><Link href="/photographes">Photographes</Link><Link href="/castings">Castings</Link><Link href="/marques">Marques</Link><Link href="/articles">Articles</Link>
         </nav>
