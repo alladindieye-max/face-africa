@@ -136,3 +136,37 @@
 .fa-nav-link:hover,.fa-nav-link[aria-current=page]{background:#30251c;color:#e5bc70}
 .fa-button.fa-primary{background:#171412;border-color:#b88a45;color:#e2b965}
 .fa-title,.fa-subtitle{color:#211a14}
+
+
+/* MODAYA — harmonisation complète de l'espace administration */
+.fa-app{background:#f5ebdd;color:#171411}
+.fa-sidebar{background:#090909!important;border-right:1px solid #d7a94f55!important}
+.fa-logo{color:#fffaf2!important}
+.fa-logo-mark{background:#090909!important;color:#d7a94f!important;border:1px solid #d7a94f!important}
+.fa-nav-link{color:#d8cbb8}
+.fa-nav-link:hover,.fa-nav-link[aria-current=page]{background:#282116!important;color:#e5bd70!important}
+.fa-main{background:#f5ebdd}
+.fa-welcome{background:radial-gradient(ellipse at 85% 15%,#d7a94f25,transparent 40%),linear-gradient(120deg,#090909,#211d16 70%,#302820)!important;border:1px solid #d7a94f55!important}
+.fa-welcome-kicker,.fa-welcome-actions span{color:#e2bd75!important}
+.fa-welcome h2{color:#fffaf2!important}.fa-welcome h2 em{color:#e2bd75!important}
+.fa-welcome p{color:#e1d8ca!important}
+.fa-welcome:after{content:"M"!important;color:#fff!important;opacity:.045!important}
+.fa-welcome-signature{color:#e2bd75!important}
+.fa-kpi,.fa-card{background:#fffaf2!important;border-color:#e3d7c5!important}
+.fa-kpi:before{background:#c99a50!important}
+.fa-kpi-number{color:#302820!important}
+.fa-kpi a{color:#98702e!important}
+.fa-title,.fa-subtitle{color:#211d16!important}
+.fa-table th{color:#8d7b60!important}.fa-table td{color:#514638!important}
+.fa-table strong{color:#211d16!important}
+.fa-pill{border-color:#d7c7a9}
+.fa-button.fa-primary{background:#090909!important;border-color:#c99a50!important;color:#e5bd70!important}
+.fa-admin-search-row input,.fa-admin-compose textarea{background:#fffaf2!important;border-color:#ded2be!important;color:#171411!important}
+.fa-admin-thread{color:#302820!important;border-color:#e7ddcc!important}
+.fa-admin-thread.is-selected{background:#efe5d2!important}
+.fa-admin-avatar{background:#efe5d2!important;color:#73551f!important}
+.fa-admin-bubble{background:#efe9df!important;color:#302820}
+.fa-admin-bubble.is-admin{background:#171411!important;color:#fffaf2!important}
+.fa-admin-chat-header,.fa-admin-compose{border-color:#ded2be!important}
+.fa-chat-empty{color:#756b5d!important}.fa-chat-empty>span{color:#b48736!important}.fa-chat-empty h2{color:#302820!important}
+@media(prefers-reduced-motion:reduce){.fa-kpi,.fa-nav-link,.fa-button,.fa-welcome-actions a{transition:none}}
