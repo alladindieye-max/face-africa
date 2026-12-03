@@ -45,7 +45,7 @@ export default function ModelWorkspacePage() {
       }
       const { data: authData, error: authError } = await client.auth.getUser();
       if (authError || !authData.user) {
-        if (active) { setMessage('Connectez-vous avec votre compte FACEAFRICA pour gérer votre profil.'); setLoading(false); }
+        if (active) { setMessage('Connectez-vous avec votre compte MODAYA pour gérer votre profil.'); setLoading(false); }
         return;
       }
       const user = authData.user;
@@ -107,13 +107,13 @@ export default function ModelWorkspacePage() {
     }
     setProfileId(result.data.id);
     setProfileStatus(result.data.status);
-    setMessage('Profil enregistré. Il reste privé tant que FACEAFRICA ne l’a pas validé.');
+    setMessage('Profil enregistré. Il reste privé tant que MODAYA ne l’a pas validé.');
   }
 
   return (
     <>
       <header className="topbar"><div className="wrap nav">
-        <Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link>
+        <Link href="/" className="brand"><span className="brand-mark">M</span><span>MODAYA</span></Link>
         <Link href="/mannequins" className="button">Voir le catalogue</Link>
       </div></header>
       <main className="wrap" style={{ maxWidth: 850 }}>
@@ -146,7 +146,7 @@ export default function ModelWorkspacePage() {
           </form>
         )}
       </main>
-      <footer className="footer"><div className="wrap footer-inner"><strong>FACEAFRICA</strong><Link href="/">Accueil</Link></div></footer>
+      <footer className="footer"><div className="wrap footer-inner"><strong>MODAYA</strong><Link href="/">Accueil</Link></div></footer>
     </>
   );
 }
