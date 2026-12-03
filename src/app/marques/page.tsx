@@ -2,12 +2,12 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Espace Marques',
-  description: 'Présentez votre marque, trouvez des talents et proposez vos campagnes à la communauté FACEAFRICA.',
+  description: 'Présentez votre marque, trouvez des talents et proposez vos campagnes à la communauté MODAYA.',
 };
 
 const benefits = [
   { number: '01', title: 'Accédez aux talents', description: 'Découvrez des mannequins, photographes et profils créatifs pour vos campagnes et productions.' },
-  { number: '02', title: 'Diffusez vos castings', description: 'Présentez votre projet, précisez le profil recherché et recevez une annonce après examen par FACEAFRICA.' },
+  { number: '02', title: 'Diffusez vos castings', description: 'Présentez votre projet, précisez le profil recherché et recevez une annonce après examen par MODAYA.' },
   { number: '03', title: 'Développez votre visibilité', description: 'Associez votre marque à un réseau dédié à la mode, à la beauté et à la création en Afrique.' },
 ];
 
@@ -22,7 +22,7 @@ export default function MarquesPage() {
     <>
       <header className="topbar">
         <div className="wrap nav">
-          <Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link>
+          <Link href="/" className="brand"><span className="brand-mark">FA</span><span>MODAYA</span></Link>
           <nav className="nav-links">
             <Link href="/mannequins">Mannequins</Link>
             <Link href="/photographes">Photographes</Link>
@@ -51,10 +51,10 @@ export default function MarquesPage() {
 
         <section className="brands-editorial-intro">
           <div><div className="eyebrow">L’image est votre signature</div><h2>Donnez vie à vos idées. <em>Faites rayonner vos campagnes.</em></h2></div>
-          <p>FACEAFRICA vous aide à rencontrer les bons profils, à présenter vos briefs et à faire émerger des collaborations créatives sur la scène africaine.</p>
+          <p>MODAYA vous aide à rencontrer les bons profils, à présenter vos briefs et à faire émerger des collaborations créatives sur la scène africaine.</p>
         </section>
 
-        <section className="brands-editorial-grid" aria-label="Univers mode FACEAFRICA">
+        <section className="brands-editorial-grid" aria-label="Univers mode MODAYA">
           {editorials.map((item) => (
             <Link href={item.href} className={`brand-editorial-card ${item.className}`} key={item.label} style={{ backgroundImage: `linear-gradient(180deg,transparent 35%,rgba(20,12,9,.78)),url("${item.image}")` }}>
               <span>{item.label}</span><h3>{item.title}</h3><b aria-hidden="true">↗</b>
@@ -64,7 +64,7 @@ export default function MarquesPage() {
 
         <section className="brands-benefit-section">
           <div className="eyebrow">Pour les marques et professionnels</div><h2>De l’idée à la collaboration.</h2>
-          <div className="brands-benefits" aria-label="Les avantages FACEAFRICA">
+          <div className="brands-benefits" aria-label="Les avantages MODAYA">
             {benefits.map((benefit) => (
               <article className="brands-benefit" key={benefit.number}>
                 <span className="brands-number">{benefit.number}</span><h3>{benefit.title}</h3><p>{benefit.description}</p>
@@ -74,7 +74,7 @@ export default function MarquesPage() {
         </section>
 
         <section className="brands-opportunities">
-          <div><div className="eyebrow">Le tableau d’inspiration</div><h2>Les talents et les castings <em>à l’affiche.</em></h2><p>Explorez les opportunités publiées et imaginez votre prochaine campagne avec les profils FACEAFRICA.</p></div>
+          <div><div className="eyebrow">Le tableau d’inspiration</div><h2>Les talents et les castings <em>à l’affiche.</em></h2><p>Explorez les opportunités publiées et imaginez votre prochaine campagne avec les profils MODAYA.</p></div>
           <Link className="button primary" href="/castings">Explorer les annonces ↗</Link>
         </section>
 
@@ -87,13 +87,13 @@ export default function MarquesPage() {
             <li><span>3</span><div><strong>Notre équipe examine votre demande</strong><p>Le profil professionnel et l’annonce sont vérifiés avant toute publication. La soumission ne garantit pas une publication automatique.</p></div></li>
           </ol>
           <div className="brands-process-action">
-            <div><strong>Votre prochaine campagne commence ici.</strong><p>Présentez votre projet à l’équipe FACEAFRICA.</p></div>
+            <div><strong>Votre prochaine campagne commence ici.</strong><p>Présentez votre projet à l’équipe MODAYA.</p></div>
             <Link className="button primary" href="/annonceur">Accéder à l’espace annonceur ↗</Link>
           </div>
         </section>
       </main>
 
-      <footer className="footer"><div className="wrap footer-inner"><strong>FACEAFRICA</strong><small>© FACEAFRICA · Espace Marques</small><Link href="/">Retour à l’accueil</Link></div></footer>
+      <footer className="footer"><div className="wrap footer-inner"><strong>MODAYA</strong><small>© MODAYA · Espace Marques</small><Link href="/">Retour à l’accueil</Link></div></footer>
     </>
   );
 }
