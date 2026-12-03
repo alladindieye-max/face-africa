@@ -74,9 +74,9 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
   }
 
   return <>
-    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link><nav className="nav-links"><Link href="/">Accueil</Link><Link href="/mannequins">Mannequins</Link><Link href="/photographes">Nos Photographes</Link><Link href="/shooting-photo">Shooting</Link></nav><Link className="button primary" href="/inscription">Créer mon profil</Link></div></header>
+    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>MODAYA</span></Link><nav className="nav-links"><Link href="/">Accueil</Link><Link href="/mannequins">Mannequins</Link><Link href="/photographes">Nos Photographes</Link><Link href="/shooting-photo">Shooting</Link></nav><Link className="button primary" href="/inscription">Créer mon profil</Link></div></header>
     <main id="contenu-principal" className="wrap catalogue-page">
-      <div className="page-title catalogue-heading"><div className="eyebrow">Catalogue professionnel</div><h1>Découvrez les mannequins.</h1><p className="lead">Explorez les profils publiés et validés par FACEAFRICA. Les profils STANDARD et PRO sont présentés en priorité.</p></div>
+      <div className="page-title catalogue-heading"><div className="eyebrow">Catalogue professionnel</div><h1>Découvrez les mannequins.</h1><p className="lead">Explorez les profils publiés et validés par MODAYA. Les profils STANDARD et PRO sont présentés en priorité.</p></div>
       <form className="search-panel catalogue-filters" action="/mannequins">
         <div className="field"><label htmlFor="q">Nom ou prénom</label><input id="q" name="q" defaultValue={params.q} placeholder="Rechercher un mannequin" /></div>
         <div className="field"><label htmlFor="city">Ville</label><select id="city" name="city" defaultValue={params.city || 'Toutes les villes'}><option value="Toutes les villes">Toutes les villes</option><option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Abidjan</option><option>Lomé</option><option>Cotonou</option><option>Bamako</option><option>Ouagadougou</option></select></div>
@@ -98,6 +98,6 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
           <div className="model-info catalogue-info"><TierBadge tier={p.membership_tier} verified={p.is_verified} featured={p.is_featured} /><h3>{p.display_name}</h3><p>{p.city ? `${p.city}, ` : ''}{p.country}</p><div className="tags">{(p.specialties || []).slice(0, 3).map((s) => <span className="tag" key={s}>{s}</span>)}</div><Link className="button" href={`/mannequins/${p.slug}`}>Voir le profil</Link></div>
         </article>)}</div>}
     </main>
-    <footer className="footer"><div className="wrap footer-inner"><strong>FACEAFRICA</strong><small>© FACEAFRICA · Catalogue professionnel</small><Link href="/">Retour à l’accueil</Link></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><strong>MODAYA</strong><small>© MODAYA · Catalogue professionnel</small><Link href="/">Retour à l’accueil</Link></div></footer>
   </>;
 }
