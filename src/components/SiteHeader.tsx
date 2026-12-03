@@ -65,13 +65,13 @@ export default function SiteHeader() {
     window.location.assign('/');
   }
 
-  const initials = displayName.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('') || 'FA';
+  const initials = displayName.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('') || 'MO';
 
   return (
     <>
     <header className="topbar site-global-header">
       <div className="wrap nav site-global-nav">
-        <Link href="/" className="brand" aria-label="MODAYA — Accueil"><img className="modaya-brand-logo" src="/modaya-logo.svg" alt="MODAYA — The Digital Fashion Ecosystem" /></Link>
+        <Link href="/" className="brand" aria-label="MODAYA — Accueil"><img className="modaya-brand-logo" src="/modaya-logo.webp" alt="MODAYA — The Digital Fashion Ecosystem" /></Link>
         <nav className="nav-links site-global-links" aria-label="Navigation principale">
           <Link href="/mannequins">Mannequins</Link><Link href="/academy">Academy</Link><Link href="/photographes">Photographes</Link><Link href="/castings">Castings</Link><Link href="/marques">Marques</Link><Link href="/articles">Articles</Link>
         </nav>
