@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.modaya.com'),
   openGraph: { title: 'MODAYA', description: 'L’écosystème numérique dédié à la mode africaine.', type: 'website', locale: 'fr_SN', images: ['/og-modaya.png'] },
   twitter: { card: 'summary_large_image', title: 'MODAYA', description: 'Les visages qui façonnent la mode africaine.', images: ['/og-modaya.png'] },
+  icons: { icon: '/favicon.svg', shortcut: '/favicon.svg', apple: '/favicon.svg' },
   appleWebApp: { capable: true, title: 'MODAYA' },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
