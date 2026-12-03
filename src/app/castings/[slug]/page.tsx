@@ -21,7 +21,7 @@ function dateLabel(value: string | null) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return { title: `Casting — ${slug.replaceAll('-', ' ')} | FACEAFRICA`, description: 'Détails et candidature gratuite aux castings FACEAFRICA.' };
+  return { title: `Casting — ${slug.replaceAll('-', ' ')} | MODAYA`, description: 'Détails et candidature gratuite aux castings MODAYA.' };
 }
 
 export default async function CastingDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,7 +42,7 @@ export default async function CastingDetailPage({ params }: { params: Promise<{ 
   const eventEnd = dateLabel(casting.event_end_at);
 
   return <>
-    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>FACEAFRICA</span></Link><Link href="/castings" className="button">← Tous les castings</Link></div></header>
+    <header className="topbar"><div className="wrap nav"><Link href="/" className="brand"><span className="brand-mark">FA</span><span>MODAYA</span></Link><Link href="/castings" className="button">← Tous les castings</Link></div></header>
     <main id="contenu-principal" className="wrap" style={{maxWidth:900}}>
       <section className="page-title">
         <div className="eyebrow">{casting.is_demo ? 'DÉMO · TEST TECHNIQUE' : 'Casting vérifié'} · {casting.casting_type}</div>
@@ -55,12 +55,12 @@ export default async function CastingDetailPage({ params }: { params: Promise<{ 
         {casting.desired_profiles?.length ? <><h2>Profils recherchés</h2><div className="tags">{casting.desired_profiles.map(item=><span className="tag" key={item}>{item}</span>)}</div></> : null}
         {casting.selection_criteria ? <><h2>Critères de sélection</h2><p style={{whiteSpace:'pre-wrap'}}>{casting.selection_criteria}</p></> : null}
         {casting.participation_terms ? <><h2>Modalités de participation</h2><p style={{whiteSpace:'pre-wrap'}}>{casting.participation_terms}</p></> : null}
-        <h2>Rémunération</h2><p>{casting.compensation_description?.trim() || 'À confirmer avec FACEAFRICA avant toute participation.'}</p>
+        <h2>Rémunération</h2><p>{casting.compensation_description?.trim() || 'À confirmer avec MODAYA avant toute participation.'}</p>
         {eventStart && <p><strong>Date prévue :</strong> {eventStart}{eventEnd && eventEnd !== eventStart ? ' – '+eventEnd : ''}</p>}
         {deadline && <p><strong>Date limite de candidature :</strong> {deadline}</p>}
       </section>
       <section style={{margin:'24px 0'}}><CastingApplyButton castingId={casting.id} isDemo={casting.is_demo} allowDemoTest={process.env.VERCEL_ENV === 'preview'}/></section>
     </main>
-    <footer className="footer"><div className="wrap footer-inner"><strong>FACEAFRICA</strong><Link href="/castings">Retour aux castings</Link></div></footer>
+    <footer className="footer"><div className="wrap footer-inner"><strong>MODAYA</strong><Link href="/castings">Retour aux castings</Link></div></footer>
   </>;
 }
