@@ -1,6 +1,6 @@
-# MODAYA V2
+# FACIA LINK V2
 
-Refonte full-stack progressive de MODAYA, en conservant l'identité visuelle terre cuite / sable / brun de la V1. Le prototype original est conservé dans `public/v1-prototype.html`.
+Refonte full-stack progressive de FACIA LINK, en conservant l'identité visuelle terre cuite / sable / brun de la V1. Le prototype original est conservé dans `public/v1-prototype.html`.
 
 ## Architecture
 
