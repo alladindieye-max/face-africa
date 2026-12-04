@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   title: { default: 'FACIA LINK — African Fashion Ecosystem', template: '%s | FACIA LINK' },
   description: 'Découvrez les mannequins photo, explorez leurs portfolios et accédez aux opportunités qui font grandir les talents africains.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.faceafrica.com'),
-  openGraph: { title: 'FACIA LINK', description: 'Les visages qui façonnent la mode africaine.', type: 'website', locale: 'fr_SN', images: ['/brand/facia-link-lockup.svg'] },
-  twitter: { card: 'summary_large_image', title: 'FACIA LINK', description: 'Les visages qui façonnent la mode africaine.', images: ['/brand/facia-link-lockup.svg'] },
+  openGraph: { title: 'FACIA LINK', description: 'Les visages qui façonnent la mode africaine.', type: 'website', locale: 'fr_SN', images: ['/brand/facia-link-monogram.svg'] },
+  twitter: { card: 'summary_large_image', title: 'FACIA LINK', description: 'Les visages qui façonnent la mode africaine.', images: ['/brand/facia-link-monogram.svg'] },
   appleWebApp: { capable: true, title: 'FACIA LINK' },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
